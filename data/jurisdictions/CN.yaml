@@ -4,13 +4,15 @@
 # Hong Kong, Macau and Taiwan are separate jurisdictions and separate packs; nothing in this
 # file applies to them.
 #
-# VERIFICATION STATE: facts marked `verified: true` were checked on the date in their notes.
+# VERIFICATION STATE: facts marked `verified: true` were compared with the source text named in
+# their notes, on the date given there. The September and December 2026 passes were automated
+# readings of the official Chinese text, not a review by a PRC-qualified lawyer.
 # Facts without the flag are unchecked. Where a correction was made the note records what the
 # previous entry said, so the error is auditable.
 #
 # KNOWN PENDING CHANGE: the fifth Trademark Law amendment was adopted on 26 June 2026 and
-# takes effect 1 January 2027. The trade_mark block below states the law in force TODAY and
-# does not yet model the amendment; see the `pending_amendment` note on trade_mark.statute.
+# takes effect 1 January 2027. The trade_mark block below states the 2019 Law. Every fact that
+# cites an article of it has a counterpart in `pending` for dates from 1 January 2027.
 
 jurisdiction: CN
 name: China (mainland)
@@ -26,9 +28,14 @@ defaults:
 
 memberships:
   value: [paris, trips, berne, pct, madrid, hague, budapest, wct, wppt, marrakesh, upov]
+  checked: 2026-12-23
+  verified: true
   cite: "WIPO-administered treaties: contracting parties list (China)"
   url: https://www.wipo.int/wipolex/en/treaties/ShowResults?country_id=38C
-  notes: ["Acceded to the Hague Agreement (1999 Geneva Act) with effect from 5 May 2022."]
+  notes:
+    - "Acceded to the Hague Agreement (1999 Geneva Act) with effect from 5 May 2022."
+    - "WIPO Lex lists every treaty here as in force for China. Entry into force: Paris 19 March 1985, Madrid Protocol 1 December 1995, PCT 1 January 1994, Budapest 1 July 1995, Berne 15 October 1992, WCT and WPPT 9 June 2007, UPOV 23 April 1999, TRIPS 11 December 2001, Hague (Geneva Act) and Marrakesh 5 May 2022. China signed the Singapore Treaty on 29 January 2007 but has not ratified it, so it is not listed."
+    - "Verified 2026-12-23 against wipo.int/wipolex/en/members/profile/CN."
 
 # ---------------------------------------------------------------------------------------
 trade_mark:
@@ -36,59 +43,120 @@ trade_mark:
   filing_system:
     value: first_to_file
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第31条 (Trademark Law, Art 31)"
     notes:
       - "Strict first-to-file with very limited unregistered protection. Defensive filing before market entry is essential; squatting remains the single largest practical risk for foreign brands."
       - "Art 4 (2019 amendment) allows refusal of applications filed in bad faith with no intention to use, which has become the main tool against squatters."
-  examination: { value: substantive, scope: [absolute, relative], cite: "商标法 第28-35条 (Arts 28-35)" }
+      - "Art 31: 初步审定并公告申请在先的商标；同一天申请的，初步审定并公告使用在先的商标 - the earlier-FILED mark is approved; between same-day filings, the earlier-USED mark."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
+  examination:
+    value: substantive
+    scope: [absolute, relative]
+    in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
+    cite: "商标法 第28-35条 (Arts 28-35)"
+    notes:
+      - "Art 28: CNIPA must complete examination within nine months of receiving the application. Art 30: an application that does not comply with the Law, or that conflicts with an earlier registered or preliminarily approved mark for the same or similar goods, is refused. Both absolute and relative grounds are therefore examined ex officio."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   multi_class:
     value: true
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第22条 (Art 22)"
-    notes: ["Multi-class applications are permitted but are administered as separable registrations; a single application does not create a single indivisible right."]
+    notes:
+      - "Multi-class applications are permitted but are administered as separable registrations; a single application does not create a single indivisible right."
+      - "Art 22, para 2: 商标注册申请人可以通过一份申请就多个类别的商品申请注册同一商标. The note above on separability is practice and was not checked."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   classification:
     value: nice
     practice: "CNIPA requires terms from its own subclass system. Goods in different subclasses are generally treated as dissimilar, so a specification drafted for another jurisdiction will leave gaps."
+    in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
     cite: "商标法 第22条; 类似商品和服务区分表 (CNIPA Classification of Similar Goods and Services)"
-    notes: ["The subclass practice has no analogue in SG/US/EU and is the most common cause of an apparently broad Chinese registration being unenforceable against a competitor."]
-  priority: { months: 6, treaty: paris, in_force_until: 2026-12-31,
-              cite: "商标法 第25条 (Art 25)" }
+    notes:
+      - "The subclass practice has no analogue in SG/US/EU and is the most common cause of an apparently broad Chinese registration being unenforceable against a competitor."
+      - "Checked 2026-12-23: Art 22 requires goods to be listed by class and name 按规定的商品分类表. The subclass practice comes from CNIPA's classification document, which was not read, so this fact stays unverified."
+  priority:
+    months: 6
+    treaty: paris
+    in_force_until: 2026-12-31
+    checked: 2026-12-23
+    verified: true
+    cite: "商标法 第25条 (Art 25)"
+    notes:
+      - "Art 25: six months from the first foreign filing. The claim must be made in writing when filing, and a copy of the first application lodged within three months, or priority is treated as not claimed."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   term:
     years: 10
     from: registration_date
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
     renewable: true
     renewal_years: 10
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第39-40条 (Arts 39-40)"
+    notes:
+      - "Art 39: 注册商标的有效期为十年，自核准注册之日起计算. Art 40: each renewal is for ten years from the day after the previous term expires."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   renewal_grace:
     months: 6
     window_before_expiry_months: 12
+    in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第40条 (Art 40)"
-    notes: ["Renewal may be filed in the 12 months before expiry, with a 6-month grace period after."]
+    notes:
+      - "Renewal may be filed in the 12 months before expiry, with a 6-month grace period after."
+      - "Art 40: 应当在期满前十二个月内按照规定办理续展手续；在此期间未能办理的，可以给予六个月的宽展期."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   maintenance:
     separate_obligation: false
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 (no declaration of use requirement)"
-    notes: ["No periodic proof of use. Non-use is tested only on a third-party cancellation application under Art 49."]
+    notes:
+      - "No periodic proof of use. Non-use is tested only on a third-party cancellation application under Art 49."
+      - "The full text of the 2019 Law (73 articles) and of the 2026 Law (87 articles) was searched for a periodic use declaration or proof-of-use duty. Neither has one."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   opposition:
     window_months: 3
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
     from: publication
     extendable: false
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第33条 (Art 33)"
-    notes: ["Three months from publication of the preliminary approval, and it is not extendable. Watching services matter more here than in jurisdictions that grant extensions."]
+    notes:
+      - "Three months from publication of the preliminary approval, and it is not extendable. Watching services matter more here than in jurisdictions that grant extensions."
+      - "Art 33: 自公告之日起三个月内. Prior-right holders and interested parties may oppose on relative grounds; anyone may oppose on absolute grounds. The article gives no power to extend."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   use_requirement:
     non_use_years: 3
     consequence: cancellation_on_application
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第49条 (Art 49)"
-    notes: ["Three years, against five in Singapore and a three-year abandonment presumption in the US. Evidence of use must be of use in mainland China."]
+    notes:
+      - "Three years, against five in Singapore and a three-year abandonment presumption in the US. Evidence of use must be of use in mainland China."
+      - "Art 49, para 2: 没有正当理由连续三年不使用的，任何单位或者个人可以向商标局申请撤销该注册商标. Any person may apply. A legitimate reason for non-use is an answer. The note above on where the use must take place was not checked."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   well_known_marks:
     protected: true
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
     registration_required: false
     recognition: case_by_case
+    checked: 2026-12-23
+    verified: true
     cite: "商标法 第13-14条 (Arts 13-14)"
-    notes: ["Well-known status is determined case by case in the proceeding where it is raised; there is no standing register of well-known marks that confers protection prospectively."]
+    notes:
+      - "Well-known status is determined case by case in the proceeding where it is raised; there is no standing register of well-known marks that confers protection prospectively."
+      - "Art 13 sets two levels of protection. For the same or similar goods, a mark NOT registered in China is protected against confusion. For dissimilar goods, the mark must already be registered in China (已经在中国注册). `registration_required: false` is therefore true only for the same or similar goods under the 2019 Law."
+      - "The 2026 Law drops that registration condition: Art 21, para 2 refers simply to 他人的驰名商标. See `pending`."
+      - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   exhaustion:
     value: unsettled
     in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
@@ -98,40 +166,97 @@ trade_mark:
       - "Recorded as unsettled deliberately. Do not convert this to `international` without a decision of the SPC or a statutory amendment to cite."
   border_measures:
     available: true
-    mechanism: "recordal with the General Administration of Customs; customs may detain ex officio once recorded"
-    cite: "知识产权海关保护条例 (Regulations on Customs Protection of IP Rights)"
-    notes: ["Ex officio detention on a recorded right is a materially stronger tool than the application-based seizure regimes in several common-law jurisdictions."]
+    mechanism: "recordal with the General Administration of Customs; customs then notifies the holder of suspect goods, and detains them only if the holder applies and gives security within 3 working days"
+    checked: 2026-12-23
+    verified: true
+    cite: "知识产权海关保护条例 第7、10、12-14、16条 (Regulations on Customs Protection of IP Rights, Arts 7, 10, 12-14, 16)"
+    notes:
+      - "CORRECTED 2026-12-23: this entry said customs may detain ex officio once a right is recorded. That overstates it. Art 16: on finding suspect goods, customs must notify the right holder in writing. Customs detains the goods only if the holder applies (Art 13) and gives security (Art 14) within 3 WORKING DAYS of service of the notice; otherwise customs MAY NOT detain them."
+      - "Art 12: a holder may also apply for detention without a prior notice. Art 10: a recordal lasts 10 years and is renewable."
+      - "Verified 2026-12-23 against the State Council Gazette text, as revised 2018 (gov.cn/gongbao/content/2019/content_5468830.htm)."
   criminal_sanctions:
     available: true
+    checked: 2026-12-23
+    verified: true
     cite: "刑法 第213-215条 (Criminal Law, Arts 213-215), as amended by Criminal Law Amendment (XI)"
     notes:
       - "Criminal Law Amendment (XI), in force 1 March 2021, raised the maximum term for the counterfeiting offences from 7 to 10 years and removed the fixed fine bands. The bare article citation hides that change."
-      - "This statement rests on a single comparison table rather than a direct read of Arts 213-215; it is weaker than the corresponding statement for Art 219. Verify before advising on sentencing exposure."
+      - "The direct read is now done. Amendment (XI), items 17-19, rewrites Arts 213, 214 and 215. Each now carries up to 3 years, or 3 to 10 years in the especially serious tier (处三年以上十年以下有期徒刑). Art 213 now also covers SERVICE marks (同一种商品、服务)."
+      - "Verified 2026-12-23 against the text published by the Gansu People's Procuratorate (jcy.gansu.gov.cn/info/1116/32741.htm)."
   madrid:
     designation_accepted: true
     refusal_window_months: 18
-    individual_fee: false
-    cite: "商标法 第21条; Madrid Protocol Art 5(2)(b) declaration"
-    notes: ["A Madrid designation of China is examined under CNIPA subclass practice, so the specification translated from the basic mark often under-covers. Many practitioners file nationally for this reason."]
+    individual_fee: true
+    in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
+    cite: "商标法 第21条; Madrid Protocol Arts 5(2)(b), 5(2)(c), 8(7)(a) (China's declarations)"
+    notes:
+      - "A Madrid designation of China is examined under CNIPA subclass practice, so the specification translated from the basic mark often under-covers. Many practitioners file nationally for this reason."
+      - "CORRECTED 2026-12-23: this entry recorded `individual_fee: false`. WIPO lists China among the members that have declared an individual fee under Art 8(7)(a) of the Protocol."
+      - "China also appears on WIPO's list for the 18-month refusal period (Art 5(2)(b)) and for refusals based on opposition after 18 months (Art 5(2)(c))."
+      - "Exception, Art 9sexies(1)(b) of the Protocol: declarations under Arts 5(2)(b), 5(2)(c) and 8(7) have no effect between States bound by both the Madrid Agreement and the Protocol, so the standard fee and a 12-month period can apply to a holder from such a State. Check the Office of origin."
+      - "Verified 2026-12-23 against WIPO's Madrid declarations table (wipo.int/web/madrid-system/members/declarations)."
 
 # ---------------------------------------------------------------------------------------
 patent:
   statute: { name: "专利法 (Patent Law of the PRC, as amended 2020, effective 1 June 2021)", url: https://www.cnipa.gov.cn }
   types:
     value: [invention, utility_model, design]
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第2条 (Art 2)"
-    notes: ["One statute covers three rights with different terms and examination. `patent` in this pack means an invention patent; see `utility_model` and `registered_design`."]
-  filing_system: { value: first_to_file, cite: "专利法 第9条 (Art 9)" }
-  examination: { value: substantive, cite: "专利法 第35条 (Art 35)" }
-  priority: { months: 12, treaty: paris, cite: "专利法 第29条 (Art 29)" }
-  term: { years: 20, from: filing_date, cite: "专利法 第42条 (Art 42)" }
+    notes:
+      - "One statute covers three rights with different terms and examination. `patent` in this pack means an invention patent; see `utility_model` and `registered_design`."
+      - "Art 2: 本法所称的发明创造是指发明、实用新型和外观设计."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  filing_system:
+    value: first_to_file
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第9条 (Art 9)"
+    notes:
+      - "Art 9, para 2: 两个以上的申请人分别就同样的发明创造申请专利的，专利权授予最先申请的人."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  examination:
+    value: substantive
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第35条 (Art 35)"
+    notes:
+      - "Art 35: substantive examination takes place on the applicant's request, made within THREE YEARS of the filing date. An application with no request by then, and no legitimate reason, is deemed withdrawn. This is a hard diary date."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  priority:
+    months: 12
+    treaty: paris
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第29条 (Art 29)"
+    notes:
+      - "Art 29: twelve months for inventions and utility models, from the first foreign OR first Chinese filing."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  term:
+    years: 20
+    from: filing_date
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第42条 (Art 42)"
+    notes:
+      - "Art 42: 发明专利权的期限为二十年…均自申请日起计算."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   term_extension:
     available: true
     grounds: [office_delay_compensation, pharmaceutical_marketing_approval]
     max_years: 5
     in_force_from: 2021-06-01
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第42条第2-3款 (Art 42, paras 2-3)"
-    notes: ["Introduced by the 2020 amendment. Pharmaceutical compensation is capped at 5 years and total effective term post-approval at 14 years."]
+    notes:
+      - "Introduced by the 2020 amendment. Pharmaceutical compensation is capped at 5 years and total effective term post-approval at 14 years."
+      - "`max_years: 5` applies ONLY to pharmaceutical compensation: 补偿期限不超过五年，新药批准上市后总有效专利权期限不超过十四年. Art 42, para 2 sets no cap on compensation for office delay."
+      - "Office-delay compensation needs a grant more than four years after filing AND more than three years after the examination request. Delay caused by the applicant is excluded. Both kinds must be requested by the patentee."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   maintenance:
     from_year: 1
     frequency: annual
@@ -153,10 +278,14 @@ patent:
       - "first exhibition at an INTERNATIONAL exhibition sponsored or recognised by the Chinese Government"
       - "first publication at a prescribed academic or technological conference"
       - "contents divulged by another person without the applicant's consent"
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第24条 (Art 24)"
     notes:
       - "Six months and only on enumerated grounds. An inventor's own ordinary publication is NOT excused, unlike the 12-month self-disclosure grace in the US and Singapore."
       - "This asymmetry is a classic cross-border trap: a US-led programme that relies on § 102(b)(1) destroys novelty in China."
+      - "Art 24: 在申请日以前六个月内，有下列情形之一的，不丧失新颖性, followed by the four grounds listed here."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   pct:
     national_phase_months: 30
     from: priority_date
@@ -168,20 +297,73 @@ patent:
     notes:
       - "Rule 120: 申请人应当在…优先权日起30个月内，向国务院专利行政部门办理进入中国国家阶段的手续；申请人未在该期限内办理该手续的，在缴纳宽限费后，可以在自优先权日起32个月内办理 - 30 months, extendable to 32 on payment of a grace fee."
       - "Verified 2026-09-12 against the CNIPA official text and the MOJ administrative-regulations database. An earlier entry cited Rule 103, which was wrong; the DISPUTED flag it carried is now cleared."
-  exhaustion: { value: international, cite: "专利法 第75条第1项 (Art 75(1))" }
-  border_measures: { available: true, mechanism: "customs recordal as for trade marks", cite: "知识产权海关保护条例" }
-  criminal_sanctions: { available: true, scope: counterfeit_patent_marking_only, cite: "刑法 第216条 (Criminal Law, Art 216)" }
+  exhaustion:
+    value: international
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第75条第1项 (Art 75(1))"
+    notes:
+      - "Art 75(1): once a product is sold by the patentee or a licensee, using, offering, selling or IMPORTING it (使用、许诺销售、销售、进口该产品的) is not infringement. Including import is what makes the rule international."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  border_measures:
+    available: true
+    mechanism: "customs recordal as for trade marks"
+    checked: 2026-12-23
+    verified: true
+    cite: "知识产权海关保护条例 第2、7、16条 (Regulations on Customs Protection of IP Rights, Arts 2, 7, 16)"
+    notes:
+      - "Art 2 of the Regulations covers trade mark, copyright and PATENT rights. The procedure is the same as for trade marks, including the 3-working-day window in Art 16."
+      - "Verified 2026-12-23 against the State Council Gazette text, as revised 2018 (gov.cn/gongbao/content/2019/content_5468830.htm)."
+  criminal_sanctions:
+    available: true
+    scope: counterfeit_patent_marking_only
+    checked: 2026-12-23
+    verified: true
+    cite: "刑法 第216条 (Criminal Law, Art 216)"
+    notes:
+      - "Art 216: 假冒他人专利，情节严重的 - passing off another's patent, in serious circumstances, up to three years. Ordinary patent infringement is not an offence under it. Amendment (XI) runs from Art 215 (item 19) straight to Art 217 (item 20), so Art 216 was not amended."
+      - "Verified 2026-12-23 against WIPO Lex text 199001 and Amendment (XI) as published by the Gansu People's Procuratorate (jcy.gansu.gov.cn/info/1116/32741.htm)."
 
 utility_model:
   available: true
   statute: { name: "专利法 (Patent Law)", url: https://www.cnipa.gov.cn }
-  subject_matter: { value: shape_structure_of_product, excludes: [processes, methods], cite: "专利法 第2条第3款 (Art 2, para 3)" }
+  subject_matter:
+    value: shape_structure_of_product
+    excludes: [processes, methods]
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第2条第3款 (Art 2, para 3)"
+    notes:
+      - "Art 2, para 3: 对产品的形状、构造或者其结合所提出的适于实用的新的技术方案. Processes are excluded because the definition covers products only."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   examination:
     value: formal
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第40条 (Art 40)"
-    notes: ["No substantive examination before grant, so grant is fast (often under a year) but validity is untested. An evaluation report under Art 66 is usually obtained before enforcement."]
-  priority: { months: 12, treaty: paris, cite: "专利法 第29条 (Art 29)" }
-  term: { years: 10, from: filing_date, renewable: false, cite: "专利法 第42条 (Art 42)" }
+    notes:
+      - "No substantive examination before grant, so grant is fast (often under a year) but validity is untested. An evaluation report under Art 66 is usually obtained before enforcement."
+      - "Art 40: granted where preliminary examination (初步审查) finds no reason for refusal. Art 66 is the evaluation-report provision: the court or the administrative authority MAY require a report."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  priority:
+    months: 12
+    treaty: paris
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第29条 (Art 29)"
+    notes:
+      - "Art 29: twelve months for inventions and utility models."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  term:
+    years: 10
+    from: filing_date
+    renewable: false
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第42条 (Art 42)"
+    notes:
+      - "Art 42: 实用新型专利权的期限为十年…自申请日起计算."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   double_filing:
     value: permitted_same_day
     cite: "专利法 第9条 (Art 9)"
@@ -191,27 +373,76 @@ utility_model:
       - "An invention patent and a utility model may be filed on the same day for the same invention. A fast enforceable right plus a long one."
       - "The Guidelines revision in force 1 January 2026 NARROWS the mechanism: the invention patent may now be obtained only by WAIVING the utility model right (仅允许通过放弃实用新型专利权的方式获得发明专利授权). Earlier practice allowed other routes."
       - "Verified 2026-09-12 against CNIPA Order No. 84 and CNIPA's published policy explanation."
-  maintenance: { from_year: 1, frequency: annual, cite: "专利法 第43条 (Art 43)" }
+  maintenance:
+    from_year: 1
+    frequency: annual
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第43条 (Art 43)"
+    notes:
+      - "Art 43: 应当自被授予专利权的当年开始缴纳年费 - annual fees begin with the YEAR OF GRANT, not year 1 from filing. See `patent.maintenance` for due dates."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
 
 # ---------------------------------------------------------------------------------------
 registered_design:
   statute: { name: "专利法 (Patent Law) — design patents", url: https://www.cnipa.gov.cn }
-  examination: { value: formal, cite: "专利法 第40条 (Art 40)" }
-  priority: { months: 6, treaty: paris, cite: "专利法 第29条 (Art 29)" }
+  examination:
+    value: formal
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第40条 (Art 40)"
+    notes:
+      - "Art 40: preliminary examination only, as for utility models."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  priority:
+    months: 6
+    treaty: paris
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第29条 (Art 29)"
+    notes:
+      - "Art 29: six months, from the first foreign OR first Chinese design filing."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   term:
     years: 15
     from: filing_date
     renewable: false
     in_force_from: 2021-06-01
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第42条 (Art 42)"
-    notes: ["Extended from 10 to 15 years by the 2020 amendment, aligning with Hague accession."]
+    notes:
+      - "Extended from 10 to 15 years by the 2020 amendment, aligning with Hague accession."
+      - "Art 42: 外观设计专利权的期限为十五年…自申请日起计算."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
   partial_designs:
     available: true
     in_force_from: 2021-06-01
+    checked: 2026-12-23
+    verified: true
     cite: "专利法 第2条第4款 (Art 2, para 4)"
-    notes: ["Partial designs became available under the 2020 amendment; filings before 1 June 2021 could not claim part of a product."]
-  grace_period: { months: 6, scope: limited_grounds, cite: "专利法 第24条 (Art 24)" }
-  hague: { designation_accepted: true, refusal_window_months: 12, cite: "Hague Geneva Act declaration (effective 5 May 2022)" }
+    notes:
+      - "Partial designs became available under the 2020 amendment; filings before 1 June 2021 could not claim part of a product."
+      - "Art 2, para 4: 对产品的整体或者局部的形状… - the whole OR A PART of a product. The words 整体或者局部 are not in the 2008 text."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  grace_period:
+    months: 6
+    scope: limited_grounds
+    checked: 2026-12-23
+    verified: true
+    cite: "专利法 第24条 (Art 24)"
+    notes:
+      - "Art 24 applies to all 发明创造, which includes designs. See `patent.grace_period` for the four grounds."
+      - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+  hague:
+    designation_accepted: true
+    refusal_window_months: 12
+    checked: 2026-12-23
+    verified: true
+    cite: "Hague Common Regulations, Rule 18(1)(b) (China's declaration, effective 5 May 2022)"
+    notes:
+      - "WIPO lists China under 'Extension to 12 months of the refusal period', Rule 18(1)(b). The Geneva Act entered into force for China on 5 May 2022."
+      - "Verified 2026-12-23 against WIPO's Hague declarations table (wipo.int/hague/en/declarations/)."
   unregistered_design_right: { available: false, cite: "专利法 (registration required; no unregistered design right)" }
 
 # ---------------------------------------------------------------------------------------
@@ -220,12 +451,41 @@ copyright:
   registration:
     value: available
     required_for_subsistence: false
-    cite: "著作权法 第2条; 作品自愿登记试行办法 (Voluntary Registration Measures)"
-    notes: ["Voluntary registration with the Copyright Protection Centre of China. Not constitutive, but a registration certificate is the practical evidence of ownership in Chinese enforcement and customs recordal."]
+    checked: 2026-12-23
+    verified: true
+    cite: "著作权法 第2条, 第12条 (Copyright Law, Arts 2, 12)"
+    notes:
+      - "Voluntary registration with the Copyright Protection Centre of China. Not constitutive, but a registration certificate is the practical evidence of ownership in Chinese enforcement and customs recordal."
+      - "Art 2: Chinese authors' works are protected 不论是否发表 (whether or not published), with no formality. Art 12, para 2: authors MAY (可以) register a work with a body recognised by the national copyright authority. Art 12, para 1: the person who signs the work is presumed to be the author. The evidential-practice note above was not checked."
+      - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
   term:
-    literary_dramatic_musical_artistic: { base: author_death, plus_years: 50, cite: "著作权法 第23条 (Art 23)" }
-    legal_person_works: { base: publication, plus_years: 50, cite: "著作权法 第23条 (Art 23)" }
-    audiovisual_works: { base: publication, plus_years: 50, cite: "著作权法 第23条 (Art 23)" }
+    literary_dramatic_musical_artistic:
+      base: author_death
+      plus_years: 50
+      checked: 2026-12-23
+      verified: true
+      cite: "著作权法 第23条 (Art 23)"
+      notes:
+        - "Art 23, para 1: 作者终生及其死亡后五十年，截止于作者死亡后第五十年的12月31日. For joint works, time runs from the death of the last surviving author."
+        - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
+    legal_person_works:
+      base: publication
+      plus_years: 50
+      checked: 2026-12-23
+      verified: true
+      cite: "著作权法 第23条 (Art 23)"
+      notes:
+        - "Art 23, para 2: fifty years from first publication, ending 31 December. NOT MODELLED: a work not published within fifty years of its creation loses protection (自创作完成后五十年内未发表的，本法不再保护)."
+        - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
+    audiovisual_works:
+      base: publication
+      plus_years: 50
+      checked: 2026-12-23
+      verified: true
+      cite: "著作权法 第23条 (Art 23)"
+      notes:
+        - "Art 23, para 3: fifty years from first publication, ending 31 December. NOT MODELLED: a work not published within fifty years of its creation loses protection."
+        - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
     to_end_of_calendar_year:
       value: true
       verified: true
@@ -249,25 +509,41 @@ copyright:
       - "Art 22: 作者的署名权、修改权、保护作品完整权的保护期不受限制 - the terms of the rights of attribution, modification and integrity are UNLIMITED. Previously cited to Art 23, which is the economic-term article. Corrected 2026-09-12."
       - "The publication right (发表权) is NOT perpetual; its term is limited under Art 23."
       - "NON-WAIVABILITY IS AN INFERENCE, not statutory text. The Law says the term is unlimited and that only the economic rights in Art 10(1)(5)-(17) are transferable (Art 27); it does not expressly say moral rights cannot be waived. Orthodox Chinese practice treats them as non-waivable. Flagged rather than asserted."
+      - "Checked 2026-12-23 against the 2020 text: Art 10(1)(1)-(4) lists the four rights and Art 22 makes three of them perpetual. This fact stays unverified only because `waivable: false` is an inference that no article states."
   fair_dealing:
     value: closed_list
     semi_closed_after_2020_amendment: true
+    checked: 2026-12-23
+    verified: true
     cite: "著作权法 第24条 (Art 24)"
     notes:
       - "Twelve enumerated heads plus, since the 2020 amendment, a thirteenth: 法律、行政法规规定的其他情形 - other circumstances provided by laws and administrative regulations. The list is therefore no longer closed on its face, though the catch-all still requires another legal instrument."
       - "Art 24 also opens with a three-step limitation: the user must name the author and the work, and must not affect the normal exploitation of the work or unreasonably prejudice the rights holder's legitimate interests."
       - "Value kept as closed_list because this is not a US-style open standard: a use must still fit an enumerated head or another instrument. Qualification added 2026-09-12."
+      - "Art 24 lists twelve specific uses, plus (十三) 法律、行政法规规定的其他情形, under the opening three-step limit."
+      - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
   safe_harbour:
     available: true
     regime: network_service_provider
     notice_and_takedown: true
     counter_notice: true
+    checked: 2026-12-23
+    verified: true
     cite: "电子商务法 第42-45条 (E-Commerce Law, Arts 42-45); 信息网络传播权保护条例 (Regulations on Protection of the Right of Communication through Information Networks)"
-    notes: ["The E-Commerce Law regime applies to platform operators; the Regulations apply to network service providers generally. Both may bite on the same facts."]
+    notes:
+      - "The E-Commerce Law regime applies to platform operators; the Regulations apply to network service providers generally. Both may bite on the same facts."
+      - "E-Commerce Law Art 42 (notice and necessary measures), Art 43 (counter-notice) and Art 45 (joint liability where the platform knew or should have known). Regulations Arts 14-17 contain a separate notice and counter-notice procedure for network service providers."
+      - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
+      - "Verified 2026-12-23 against the State Council text (gov.cn/zwgk/2013-02/08/content_2330133.htm)."
   work_for_hire:
     value: narrow
+    checked: 2026-12-23
+    verified: true
     cite: "著作权法 第18条 (Art 18)"
-    notes: ["Employee-created works generally vest in the author with the employer taking a licence, except in enumerated categories or where agreed. This is the opposite default to the US and must be fixed by contract."]
+    notes:
+      - "Employee-created works generally vest in the author with the employer taking a licence, except in enumerated categories or where agreed. This is the opposite default to the US and must be fixed by contract."
+      - "Art 18: 著作权由作者享有, with the employer having priority use within its business for two years. The employer owns the rights other than attribution in engineering and product designs, maps, schematics and SOFTWARE made mainly with its resources and under its responsibility; in works by staff of newspapers, periodicals, news agencies and broadcasters; and where a law or contract says so."
+      - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
 
 # ---------------------------------------------------------------------------------------
 trade_secret:
@@ -284,9 +560,13 @@ trade_secret:
   basis:
     value: statutory
     in_force_from: 2025-10-15
+    checked: 2026-12-23
+    verified: true
     cite: "反不正当竞争法 第10条 (AUCL 2025, Art 10)"
     notes:
       - "Art 10 in the 2025 text. It was Art 9 in the 2019 text; see history."
+      - "Art 10: 经营者不得实施下列侵犯商业秘密的行为."
+      - "Verified 2026-12-23 against the Xinhua authorised text (news.cn/legal/20250627/4b6ec78bc9be4ea9a2968a9d34abd724/c.html)."
   elements:
     value: ["not known to the public", "commercial value", "subject to confidentiality measures taken by the right holder"]
     in_force_from: 2025-10-15
@@ -327,11 +607,14 @@ trade_secret:
       - "New in the 2025 amendment and directly relevant to offshore trade-secret misappropriation affecting the Chinese market."
   statutory_damages:
     value: { max_cny: 5000000, punitive_multiplier_min: 1, punitive_multiplier_max: 5 }
-    cite: "反不正当竞争法 (AUCL 2025) - article number unverified"
-    article_number_disputed: true
+    in_force_from: 2025-10-15
+    checked: 2026-12-23
+    verified: true
+    cite: "反不正当竞争法 第22条第3-4款 (AUCL 2025, Art 22, paras 3-4)"
     notes:
       - "Statutory damages up to CNY 5 million where neither actual loss nor infringer profit can be determined, and a 1x to 5x punitive multiplier for wilful infringement in serious circumstances."
-      - "ARTICLE NUMBER UNVERIFIED. One source attributed the multiplier to Art 22; it could not be independently corroborated. The SUBSTANCE is well sourced; the article number is not. Do not cite a number from this entry."
+      - "Both rules are in Art 22; the article number is no longer in doubt. Para 3: for wilful infringement in serious circumstances, 一倍以上五倍以下 of the actual loss or the infringer's profit. Para 4: up to CNY 5 million where neither can be determined. The multiplier applies to loss or profit, not to a para 4 award."
+      - "Verified 2026-12-23 against the Xinhua authorised text (news.cn/legal/20250627/4b6ec78bc9be4ea9a2968a9d34abd724/c.html)."
   criminal_sanctions:
     available: true
     verified: true
@@ -345,73 +628,184 @@ geographical_indication:
   registration:
     value: available
     mechanism: "sui generis GI products scheme plus collective/certification marks"
-    cite: "商标法 第16条; CNIPA 地理标志产品保护办法 (Measures for the Protection of GI Products) - instrument unconfirmed"
-    instrument_disputed: true
+    in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+    checked: 2026-12-23
+    verified: true
+    cite: "商标法 第16条; 地理标志产品保护办法 (Measures for the Protection of GI Products, CNIPA Order No. 80)"
     notes:
       - "Two parallel routes (the CNIPA GI scheme and collective/certification marks). The EU-China GI Agreement (2021) protects listed EU GIs directly."
-      - "INSTRUMENT UNCONFIRMED. This entry cited 地理标志产品保护规定 (AQSIQ Order No. 78 of 2005), which is very likely superseded by CNIPA's 地理标志产品保护办法. A verification pass on 2026-09-12 could not reach a primary source. Check cnipa.gov.cn before citing either instrument."
+      - "Instrument confirmed: 地理标志产品保护办法, CNIPA Order No. 80, in force 1 February 2024 (Art 36). Art 2 defines a GI product. Foreign GI products are dealt with under separate CNIPA rules (Art 35)."
+      - "The Measures do not themselves say that they repeal the 2005 AQSIQ Provisions (Order No. 78). Cite the 2024 Measures."
+      - "The collective or certification mark route and the EU-China agreement were not re-checked. Art 16 of the Trademark Law refuses a mark containing a GI where the goods do not come from the place indicated and the public is misled."
+      - "Verified 2026-12-23 against the State Council Gazette (gov.cn/gongbao/2024/issue_11226/202403/content_6940042.html)."
 
 # ---------------------------------------------------------------------------------------
 transfer_formalities:
   trade_mark_assignment:
-    writing_required: { value: true, cite: "商标法 第42条 (Art 42)" }
+    writing_required:
+      value: true
+      in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第42条 (Art 42)"
+      notes:
+        - "Art 42: 转让人和受让人应当签订转让协议，并共同向商标局提出申请 - the parties sign an agreement and apply JOINTLY."
+        - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
     recordal:
       value: mandatory
       in_force_until: 2026-12-31   # superseded by the fifth amendment; see `pending`
       effect: "the assignment takes effect on publication by CNIPA; until then the assignee has no registered right"
+      checked: 2026-12-23
+      verified: true
       cite: "商标法 第42条 (Art 42)"
-      notes: ["Constitutive, not merely protective. Contrast SG and US where recordal affects priority against third parties but the assignment is effective between the parties on execution."]
+      notes:
+        - "Constitutive, not merely protective. Contrast SG and US where recordal affects priority against third parties but the assignment is effective between the parties on execution."
+        - "Art 42, para 4: 转让注册商标经核准后，予以公告。受让人自公告之日起享有商标专用权."
+        - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
     all_similar_marks_together:
       value: true
+      in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+      checked: 2026-12-23
+      verified: true
       cite: "商标法 第42条第2款 (Art 42, para 2)"
-      notes: ["Identical or similar marks for identical or similar goods must be assigned together. A cherry-picked assignment of part of a family will be refused."]
-    government_approval: { value: false, cite: "商标法 第42条 (no approval requirement for trade mark assignment)" }
+      notes:
+        - "Identical or similar marks for identical or similar goods must be assigned together. A cherry-picked assignment of part of a family will be refused."
+        - "Art 42, para 2: similar marks on the same goods, and identical or similar marks on similar goods, 应当一并转让."
+        - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
+    government_approval:
+      value: false
+      in_force_until: 2026-12-31   # renumbered by the fifth amendment; see `pending`
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第42条 (no approval requirement for trade mark assignment)"
+      notes:
+        - "Art 42, para 3: there is no separate government approval, but CNIPA itself must approve the assignment. It will refuse one likely to cause confusion or other adverse effects, with written reasons."
+        - "Verified 2026-12-23 against CNIPA's text of the 2019 Law (cnipa.gov.cn/art/2019/7/30/art_95_28179.html)."
   patent_assignment:
-    writing_required: { value: true, cite: "专利法 第10条 (Art 10)" }
-    recordal: { value: mandatory, effect: "effective on registration with CNIPA", cite: "专利法 第10条 (Art 10)" }
+    writing_required:
+      value: true
+      checked: 2026-12-23
+      verified: true
+      cite: "专利法 第10条 (Art 10)"
+      notes:
+        - "Art 10, para 3: 当事人应当订立书面合同，并向国务院专利行政部门登记."
+        - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
+    recordal:
+      value: mandatory
+      effect: "effective on registration with CNIPA"
+      checked: 2026-12-23
+      verified: true
+      cite: "专利法 第10条 (Art 10)"
+      notes:
+        - "Art 10, para 3: 专利申请权或者专利权的转让自登记之日起生效. This covers patent APPLICATIONS as well as granted patents."
+        - "Verified 2026-12-23 against CNIPA's text of the 2020 Law (cnipa.gov.cn/art/2020/11/23/art_97_155167.html)."
     government_approval:
       value: conditional
       condition: assignment_to_foreign_party
-      cite: "专利法 第10条 (statutory hook); 技术进出口管理条例 (Regulations on Administration of Technology Import and Export); 中国禁止出口限制出口技术目录 (Catalogue)"
+      checked: 2026-12-23
+      verified: true
+      cite: "专利法 第10条第2款; 技术进出口管理条例 第29-30、35-38条 (Regulations on Administration of Technology Import and Export, Arts 29-30, 35-38); 中国禁止出口限制出口技术目录 (Catalogue)"
       notes:
         - "专利法 第10条: where a Chinese entity or individual transfers a patent or patent application to a foreigner or foreign organisation, the transfer must go through the formalities in accordance with the relevant laws and administrative regulations."
         - "THREE tiers, not two. FREELY EXPORTABLE technology still needs a MOFCOM registration certificate before CNIPA will record the assignment. RESTRICTED technology needs a MOFCOM export LICENCE and CAN be assigned. Only PROHIBITED technology cannot be assigned at all."
         - "Corrected 2026-09-12: the pack previously said restricted AND prohibited technologies may not be assigned at all, which over-states the bar on restricted technology and under-states the baseline requirement for unrestricted technology."
         - "This is a closing condition, not a formality. Build it into the timetable of any transaction moving Chinese patents offshore."
+        - "Patent Law Art 10, para 2 confirmed. Technology Regulations: Art 29 (prohibited technology may not be exported), Art 30 (restricted technology needs a licence), Arts 36-38 (freely exportable technology is registered by contract, with a certificate issued within 3 working days). Art 35: a contract for restricted technology takes effect only when the licence is issued."
+        - "Not checked: the current Catalogue, and CNIPA's practice of asking for the certificate before recording the assignment."
+        - "Verified 2026-12-23 against CNIPA's text of the 2020 Patent Law and the Technology Regulations text at ncsti.gov.cn/zcfg/flfg/202104/t20210416_29980.html."
   copyright_assignment:
-    writing_required: { value: true, cite: "著作权法 第27条 (Art 27)" }
+    writing_required:
+      value: true
+      checked: 2026-12-23
+      verified: true
+      cite: "著作权法 第27条 (Art 27)"
+      notes:
+        - "Art 27: 转让本法第十条第一款第五项至第十七项规定的权利，应当订立书面合同, with a list of required terms (work, rights and territory, price, payment, liability for breach)."
+        - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
     recordal: { value: optional, effect: evidential, cite: "著作权法 (voluntary recordal)" }
-    moral_rights_not_assignable: { value: true, cite: "著作权法 第10条 (Art 10)" }
+    moral_rights_not_assignable:
+      value: true
+      checked: 2026-12-23
+      verified: true
+      cite: "著作权法 第10条第3款 (Art 10, para 3)"
+      notes:
+        - "Art 10, para 3 allows assignment only of the rights in items (5) to (17). The moral rights are items (1) to (4)."
+        - "Verified 2026-12-23 against the China NPC website text of the 2020 Law, as republished at ncsti.gov.cn/zcfg/flfg/202104/t20210402_29487.html."
 
 # ---------------------------------------------------------------------------------------
 takedown:
   copyright:
-    regime: { value: cn_ecommerce_and_network_regulations, cite: "电子商务法 第42-45条; 信息网络传播权保护条例" }
-    statutory_notice: { value: true, prescribed_form: false, cite: "电子商务法 第42条 (E-Commerce Law, Art 42)" }
+    regime:
+      value: cn_ecommerce_and_network_regulations
+      checked: 2026-12-23
+      verified: true
+      cite: "电子商务法 第42-45条; 信息网络传播权保护条例"
+      notes:
+        - "E-Commerce Law Arts 41-45 bind platform operators for all IP rights. The Regulations, Arts 14-17, bind network service providers for online copyright."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
+        - "Verified 2026-12-23 against the State Council text (gov.cn/zwgk/2013-02/08/content_2330133.htm)."
+    statutory_notice:
+      value: true
+      prescribed_form: false
+      checked: 2026-12-23
+      verified: true
+      cite: "电子商务法 第42条 (E-Commerce Law, Art 42)"
+      notes:
+        - "Art 42: 通知应当包括构成侵权的初步证据. No form is prescribed."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
     required_elements:
       value:
-        - "identity and contact details of the right holder"
-        - "preliminary evidence of the right (registration certificate, ownership proof)"
-        - "identification of the infringing goods or content and its location on the platform"
-        - "statement of the grounds of infringement"
-        - "undertaking as to the truthfulness of the notice"
+        - "name, contact details and address of the right holder"
+        - "name and network address of the infringing work, performance or recording to be removed or unlinked"
+        - "preliminary evidence of infringement"
+      checked: 2026-12-23
+      verified: true
       cite: "信息网络传播权保护条例 第14条 (Regulations on Protection of the Right of Communication through Information Networks, Art 14); 电子商务法 第42条 (preliminary evidence requirement only)"
       notes:
         - "E-Commerce Law Art 42 itself requires only that the notice include PRELIMINARY EVIDENCE of the infringement. The itemised elements come from the Regulations Art 14 and from platform rules."
         - "Attribution corrected 2026-09-12: the list was previously presented as the requirements of ECL Art 42."
+        - "CORRECTED 2026-12-23: Art 14 has THREE items: (一) the holder's name, contact details and address; (二) the name and network address of the infringing material; (三) 构成侵权的初步证明材料. The list here also had 'statement of the grounds of infringement' and 'undertaking as to truthfulness', which the article does not require."
+        - "Art 14 separately makes the holder responsible for the truth of the notice (权利人应当对通知书的真实性负责). Platforms may ask for more under their own rules."
+        - "Verified 2026-12-23 against the State Council text (gov.cn/zwgk/2013-02/08/content_2330133.htm)."
     counter_notice:
       available: true
       platform_wait_days: 15
-      cite: "电子商务法 第43条 (E-Commerce Law, Art 43)"
-      notes: ["On a counter-notice the platform forwards it to the complainant and must restore the listing if no complaint or action is filed within 15 days. A fixed statutory clock, unlike the DMCA's 10-14 business-day band."]
+      checked: 2026-12-23
+      verified: true
+      cite: "电子商务法 第43条 (E-Commerce Law, Art 43); cf 信息网络传播权保护条例 第17条"
+      notes:
+        - "On a counter-notice the platform forwards it to the complainant and must restore the listing if no complaint or action is filed within 15 days. A fixed statutory clock, unlike the DMCA's 10-14 business-day band."
+        - "Art 43: the 15 days run from when the counter-notice REACHES the right holder. If the platform has not received notice of a complaint or lawsuit by then, it must promptly end the measures."
+        - "DIFFERENT RULE for online copyright under the Regulations, Art 17: the provider must restore the material IMMEDIATELY (应当立即恢复) on a compliant counter-statement, and the holder may not send another takedown notice for it. The 15-day wait is only in the E-Commerce Law."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
+        - "Verified 2026-12-23 against the State Council text (gov.cn/zwgk/2013-02/08/content_2330133.htm)."
     bad_faith_liability:
       value: true
       multiplier: double_damages
+      checked: 2026-12-23
+      verified: true
       cite: "电子商务法 第42条第3款 (Art 42, para 3)"
-      notes: ["A notice sent in bad faith attracts double liability for the loss caused. Higher exposure than DMCA § 512(f) in practice."]
+      notes:
+        - "A notice sent in bad faith attracts double liability for the loss caused. Higher exposure than DMCA § 512(f) in practice."
+        - "Art 42, para 3: 恶意发出错误通知，造成平台内经营者损失的，加倍承担赔偿责任. A merely mistaken notice still carries ordinary civil liability. The comparison with § 512(f) above is commentary."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
   trade_mark:
-    regime: { value: cn_ecommerce, cite: "电子商务法 第42条 (Art 42)" }
-    statutory_notice: { value: true, cite: "电子商务法 第42条 (Art 42)" }
+    regime:
+      value: cn_ecommerce
+      checked: 2026-12-23
+      verified: true
+      cite: "电子商务法 第42条 (Art 42)"
+      notes:
+        - "Art 42 covers 知识产权 generally, so it includes trade marks."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
+    statutory_notice:
+      value: true
+      checked: 2026-12-23
+      verified: true
+      cite: "电子商务法 第42条 (Art 42)"
+      notes:
+        - "Art 42: the notice must include preliminary evidence of infringement."
+        - "Verified 2026-12-23 against the State Taxation Administration's regulations database (fgk.chinatax.gov.cn/zcfgk/c100009/c5212256/content.html)."
     notes: ["The E-Commerce Law notice regime is right-agnostic and covers trade marks, unlike the US where § 512 is copyright-only."]
 
 # ---------------------------------------------------------------------------------------
@@ -486,7 +880,7 @@ pending:
       adopted: 2026-06-26
       in_force_from: 2027-01-01
       verified: true
-      cite: "商标法 第21条 (substantive protection); 第63条 (factors); 第69条 (outbound confirmation)"
+      cite: "商标法 第21、63、69条 (Trademark Law as amended 2026: Art 21, substantive protection; Art 63, factors; Art 69, outbound confirmation)"
       notes:
         - "Arts 13-14 renumber to Art 21 plus Art 63. Art 21 now bars bad-faith filing against a well-known mark whether or not it is registered in China. Terminology changes from 认定 to 确认."
         - "NEW Art 69: CNIPA may confirm that a mark is well known among the relevant public in China in order to support protection ABROAD. A new evidentiary artefact foreign practitioners will encounter."
@@ -495,10 +889,13 @@ pending:
       adopted: 2026-06-26
       in_force_from: 2027-01-01
       verified: true
+      checked: 2026-12-23
       cite: "商标法 (as amended 2026) - no exhaustion provision; cf 第72条 (infringing acts)"
       notes:
         - "The fifth amendment does NOT introduce an exhaustion provision. The 2026 text was searched for 权利用尽 and for any exhaustion limb in the infringement article (Art 72, successor to Art 57): none exists."
         - "So `unsettled` survives the amendment, and the instruction in the live entry not to convert it to `international` without an SPC decision or a statutory amendment still stands."
+        - "New Art 73, para 3 is relevant, although it is not an exhaustion rule: a proprietor may not prohibit use of the mark merely to indicate the purpose or intended user of goods, or 表明真实来源 (to show their true source), unless confusion is likely. Expect it to be argued in parallel-import cases."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
   transfer_formalities.trade_mark_assignment.recordal:
     - value: mandatory
       adopted: 2026-06-26
@@ -508,6 +905,85 @@ pending:
       notes:
         - "Constitutive effect unchanged: 转让注册商标经核准后，予以公告。受让人自公告之日起享有注册商标专用权 - the assignee holds the exclusive right from the date of publication."
         - "The assign-similar-marks-together rule also survives verbatim. Art 42 renumbers to Art 46."
+  trade_mark.examination:
+    - value: { value: substantive, scope: [absolute, relative] }
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第32-35条 (Trademark Law as amended 2026, Arts 32-35)"
+      notes:
+        - "Substance unchanged: nine months for examination (Art 32), refusal (Art 34). Absolute grounds are now in Arts 15-19 and relative grounds in Arts 20-24."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  trade_mark.classification:
+    - value: { value: nice, practice: "CNIPA requires terms from its own subclass system." }
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: false
+      cite: "商标法 第26条 (Trademark Law as amended 2026, Art 26); 类似商品和服务区分表"
+      notes:
+        - "Art 22 renumbers to Art 26. The subclass practice was not checked, so this stays unverified."
+  trade_mark.renewal_grace:
+    - value: { months: 6, window_before_expiry_months: 12 }
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第44条 (Trademark Law as amended 2026, Art 44)"
+      notes:
+        - "Unchanged. Art 40 renumbers to Art 44."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  trade_mark.madrid:
+    - value: { designation_accepted: true, refusal_window_months: 18, individual_fee: true }
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第12条 (Trademark Law as amended 2026, Art 12); Madrid Protocol Arts 5(2)(b), 5(2)(c), 8(7)(a) (China's declarations)"
+      notes:
+        - "Art 21 renumbers to Art 12. The declarations are made under the Protocol and do not depend on the numbering of the Law."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  geographical_indication.registration:
+    - value: { value: available, mechanism: "sui generis GI products scheme plus collective/certification marks" }
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第23条 (Trademark Law as amended 2026, Art 23); 地理标志产品保护办法 (CNIPA Order No. 80)"
+      notes:
+        - "Art 16 renumbers to Art 23. The bar on misleading GI marks is unchanged."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  transfer_formalities.trade_mark_assignment.writing_required:
+    - value: true
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第46条 (Trademark Law as amended 2026, Art 46)"
+      notes:
+        - "Unchanged. Art 42 renumbers to Art 46."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  transfer_formalities.trade_mark_assignment.all_similar_marks_together:
+    - value: true
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第46条第2款 (Trademark Law as amended 2026, Art 46, para 2)"
+      notes:
+        - "Unchanged. Art 42, para 2 renumbers to Art 46, para 2."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
+  transfer_formalities.trade_mark_assignment.government_approval:
+    - value: false
+      adopted: 2026-06-26
+      in_force_from: 2027-01-01
+      checked: 2026-12-23
+      verified: true
+      cite: "商标法 第46条 (Trademark Law as amended 2026, Art 46)"
+      notes:
+        - "Unchanged. CNIPA approval of the assignment itself is still required (Art 46, para 3)."
+        - "Verified 2026-12-23 against CNIPA's text of the 2026 Law (cnipa.gov.cn/art/2026/6/26/art_95_206942.html)."
 
 # ---------------------------------------------------------------------------------------
 history:
@@ -515,41 +991,84 @@ history:
     - value: { name: "反不正当竞争法 (Anti-Unfair Competition Law, as amended 2019)" }
       in_force_from: 2019-04-23
       in_force_until: 2025-10-14
+      checked: 2026-12-23
+      verified: true
       cite: "反不正当竞争法 (AUCL), amended 23 April 2019 by 《关于修改〈中华人民共和国建筑法〉等八部法律的决定》"
       notes:
         - "33 articles. The 2019 change was a targeted 修正 effected by an OMNIBUS decision amending eight laws, with same-day effect, not a dedicated amending act. Superseded by the second full revision (第二次修订) in force 15 October 2025."
+        - "Art 33 of this text says 本法自2018年1月1日起施行. That is the commencement of the 2017 revision, which the 2019 amendment left unchanged."
+        - "Verified 2026-12-23 against the CNIPA text of the 2019 Law (cnipa.gov.cn/art/2024/1/30/art_104_190080.html)."
   trade_secret.basis:
     - value: statutory
       in_force_from: 2019-04-23
       in_force_until: 2025-10-14
+      checked: 2026-12-23
+      verified: true
       cite: "反不正当竞争法 第9条 (AUCL 2019, Art 9)"
-      notes: ["Trade secrets sat at Art 9 until the 2025 renumbering moved them to Art 10."]
+      notes:
+        - "Trade secrets sat at Art 9 until the 2025 renumbering moved them to Art 10."
+        - "Verified 2026-12-23 against the CNIPA text of the 2019 Law (cnipa.gov.cn/art/2024/1/30/art_104_190080.html)."
   trade_secret.elements:
     - value: ["not known to the public", "commercial value", "subject to confidentiality measures taken by the right holder"]
       in_force_from: 2019-04-23
       in_force_until: 2025-10-14
+      checked: 2026-12-23
+      verified: true
       cite: "反不正当竞争法 第9条第4款 (AUCL 2019, Art 9, para 4)"
+      notes:
+        - "Final paragraph of Art 9, in the same words as the 2025 Art 10."
+        - "Verified 2026-12-23 against the CNIPA text of the 2019 Law (cnipa.gov.cn/art/2024/1/30/art_104_190080.html)."
   trade_secret.burden_shifting:
     - value: true
       in_force_from: 2019-04-23
       in_force_until: 2025-10-14
+      checked: 2026-12-23
+      verified: true
       cite: "反不正当竞争法 第32条 (AUCL 2019, Art 32)"
-      notes: ["Burden-shifting was introduced by the 2019 amendment at Art 32; it is Art 39 in the 2025 text."]
+      notes:
+        - "Burden-shifting was introduced by the 2019 amendment at Art 32; it is Art 39 in the 2025 text."
+        - "Art 32 has the same two stages as the 2025 Art 39."
+        - "Verified 2026-12-23 against the CNIPA text of the 2019 Law (cnipa.gov.cn/art/2024/1/30/art_104_190080.html)."
   registered_design.term:
-    - value: { years: 10, from: filing_date, renewable: false }
+    - value: { years: 5, from: filing_date, renewable: true, renewal_years: 3, max_years: 8 }
       in_force_from: 1985-04-01
+      in_force_until: 1992-12-31
+      checked: 2026-12-23
+      verified: true
+      cite: "专利法 第45条 (Patent Law 1984, Art 45)"
+      notes:
+        - "Five years from filing, renewable ONCE for three years. Added 2026-12-23."
+        - "The 1992 amending decision keeps the old term for applications filed before 1 January 1993 (本决定施行前提出的专利申请…适用修改以前的专利法的规定)."
+        - "Verified 2026-12-23 against WIPO's Patent Judicial Guide (China, 4.1.1.2: 'from 5 years with a 3-year renewal to 10 years') and the 1992 decision on the NPC website. The 1984 text itself was not read."
+    - value: { years: 10, from: filing_date, renewable: false }
+      in_force_from: 1993-01-01
       in_force_until: 2021-05-31
+      checked: 2026-12-23
+      verified: true
       cite: "专利法 第42条 (Art 42, pre-2020 amendment)"
-      notes: ["Design patents filed before 1 June 2021 have a 10-year term. A portfolio spanning the amendment has two different expiry rules."]
+      notes:
+        - "Design patents filed before 1 June 2021 have a 10-year term. A portfolio spanning the amendment has two different expiry rules."
+        - "CORRECTED 2026-12-23: this entry ran from 1 April 1985. The ten-year term began on 1 January 1993, with the 1992 amendment (item 13: 实用新型专利权和外观设计专利权的期限为十年). Before that the term was five years; see the entry above."
+        - "Verified 2026-12-23 against the 1992 amending decision on the NPC website (npc.gov.cn/zgrdw/npc/zfjc/zfjcelys/2014-04/15/content_1859451.htm) and CNIPA's text of the 2008 Law."
   registered_design.partial_designs:
     - value: { available: false }
       in_force_from: 1985-04-01
       in_force_until: 2021-05-31
+      checked: 2026-12-23
+      verified: true
       cite: "专利法 第2条 (pre-2020 amendment)"
-      notes: ["Partial designs could not be claimed; whole-product designs only."]
+      notes:
+        - "Partial designs could not be claimed; whole-product designs only."
+        - "Art 2 of the 2008 text reads 对产品的形状、图案或者其结合…, with no reference to a part of a product. Texts before 2008 were not read."
+        - "Verified 2026-12-23 against CNIPA's text of the 2008 Law (cnipa.gov.cn/art/2015/9/2/art_97_28193.html)."
   patent.term_extension:
     - value: { available: false }
       in_force_from: 1985-04-01
       in_force_until: 2021-05-31
+      checked: 2026-12-23
+      verified: true
       cite: "专利法 第42条 (pre-2020 amendment)"
-      notes: ["No term compensation of any kind before the 2020 amendment."]
+      notes:
+        - "No term compensation of any kind before the 2020 amendment."
+        - "Art 42 of the 2008 text gives fixed terms and no compensation. Texts before 2008 were not read."
+        - "Verified 2026-12-23 against CNIPA's text of the 2008 Law (cnipa.gov.cn/art/2015/9/2/art_97_28193.html)."
