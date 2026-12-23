@@ -23,9 +23,14 @@ defaults:
 
 memberships:
   value: [paris, trips, berne, pct, madrid, singapore_treaty, hague, budapest, wct, wppt, marrakesh, upov]
+  checked: 2026-12-23
+  verified: true
   cite: "WIPO-administered treaties: contracting parties list (Singapore)"
   url: https://www.wipo.int/wipolex/en/treaties/ShowResults?country_id=161C
-  notes: ["Refresh via scripts/refresh_wipo_membership.py; do not hand-edit."]
+  notes:
+    - "Refresh via scripts/refresh_wipo_membership.py; do not hand-edit."
+    - "WIPO Lex lists every treaty here as in force for Singapore: Paris, PCT and Budapest 23 February 1995, TRIPS 1 January 1995, Berne 21 December 1998, Madrid Protocol 31 October 2000, UPOV 30 July 2004, Hague (Geneva Act), WCT and WPPT 17 April 2005, Singapore Treaty 16 March 2009, Marrakesh 30 September 2016."
+    - "Verified 2026-12-23 against wipo.int/wipolex/en/members/profile/SG."
 
 # ---------------------------------------------------------------------------------------
 trade_mark:
@@ -231,7 +236,15 @@ registered_design:
       - "s 8A(1)(b): a disclosure by the designer or a successor in title 'during the period of 12 months immediately before the date of filing'. s 8A(2) applies it to disclosures made on or after 30 October 2017."
       - "Previously cited s 8, which s 8(3) expressly confines to events BEFORE 30 October 2017 and which never gave a general 12-month grace. The citation was to a spent provision and the live rule was absent from the pack entirely. Corrected 2026-09-12."
       - "s 8B is a distinct grace provision for a design to be registered for a non-physical product."
-  hague: { designation_accepted: true, refusal_window_months: 6, cite: "Registered Designs (International Registration) Rules" }
+  hague:
+    designation_accepted: true
+    refusal_window_months: 6
+    checked: 2026-12-23
+    verified: true
+    cite: "Hague Common Regulations, Rule 18(1)(a); Registered Designs (International Registration) Rules"
+    notes:
+      - "Singapore is NOT on WIPO's list of parties that extended the refusal period to 12 months (Rule 18(1)(b)), so the default six months applies."
+      - "Verified 2026-12-23 against WIPO's Hague declarations table (wipo.int/hague/en/declarations/)."
   unregistered_design_right: { available: false, cite: "Registered Designs Act 2000 (registration required)",
                                notes: ["No UK-style unregistered design right; artistic-work copyright may apply within RDA/Copyright Act limits."] }
 
