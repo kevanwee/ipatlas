@@ -28,7 +28,7 @@ def test_brief(capsys):
 def test_fact_text_and_json(capsys):
     assert main(["fact", "US", "trade_mark.term"]) == 0
     assert "10 years from registration date" in capsys.readouterr().out
-    assert main(["fact", "US", "trade_mark.term", "--format", "json"]) == 0
+    assert main(["fact", "US", "trade_mark.classification", "--format", "json"]) == 0
     assert '"verified": false' in capsys.readouterr().out
 
 

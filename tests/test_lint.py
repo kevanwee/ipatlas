@@ -8,7 +8,7 @@ from ipatlas import load_atlas, load_pack
 from ipatlas.core.fact import parse_fact
 from ipatlas.core.lint import errors, lint_atlas, lint_fact, lint_pack
 
-TODAY = dt.date(2026, 9, 12)
+TODAY = dt.date(2026, 12, 23)
 
 
 def _f(node, path="trade_mark.exhaustion"):
