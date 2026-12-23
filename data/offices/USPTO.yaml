@@ -13,6 +13,7 @@ computation:
     notes:
       - "§ 1.7 contains only (a) 'whenever periods of time are specified in this part in days, calendar days are intended' plus the roll-forward rule, and (b) a provisional-pendency rule. Neither addresses day counting."
       - "The value is believed correct as USPTO practice but NO PROVISION SUPPORTS IT in the sources checked. Corrected 2026-09-12 from a citation to § 1.7 that did not say this. Do not mark verified without a provision or an MPEP reference."
+      - "Checked 2026-12-23: MPEP 710.01(a) says a 30-day period 'means 30 calendar days including Saturdays, Sundays, and federal holidays', but does not say whether the first day is excluded. Its month examples are consistent with excluding it. Still unsourced."
   roll_non_working_forward:
     value: true
     verified: true
@@ -24,11 +25,14 @@ computation:
       - "NOT MODELLED: MPEP 510 provides that when the entire USPTO is officially closed for a whole day for adverse weather or other causes, that day is treated as a Federal holiday within DC under 35 U.S.C. § 21. Such closures are unscheduled, so the operative closure set is not fully knowable in advance. This does NOT help a deposit made by Priority Mail Express, which takes its actual deposit date."
   month_arithmetic:
     value: corresponding_date
-    cite: "No regulation found; corresponding-date convention is MPEP/practice level."
-    value_unsourced: true
+    checked: 2026-12-23
+    verified: true
+    cite: "MPEP § 710.01(a), citing Ex parte Messick, 7 USPQ 57 (Comm'r Pat. 1930)"
     notes:
       - "§ 1.7 contains no month arithmetic and no substitute was found in § 1.7 or 35 U.S.C. § 21. The convention is correct in practice but rests on the MPEP rather than a regulation."
       - "Corrected 2026-09-12 from a citation to § 1.7 that did not say this."
+      - "MPEP 710.01(a): the reply is due 'on the corresponding day of the month'. An action dated 30 November with a 3-month period is due on 28 February (29 in a leap year); one dated 28 February is due on 28 May, not the last day of May. This is Office practice, not a regulation."
+      - "Verified 2026-12-23 against uspto.gov/web/offices/pac/mpep/s710.html."
   weekend: [saturday, sunday]
 
 holidays:
