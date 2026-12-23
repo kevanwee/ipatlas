@@ -41,14 +41,23 @@ calculation commands themselves make no network requests.
 
 **Status: Phase 1 complete.** Data model, loader, linter, comparator, office calendars,
 deadline engine, lifecycle (terms/renewals/copyright) and filing-route matrices are built
-and tested (131 tests). Packs for **SG, US, CN**; office packs for **IPOS, USPTO, CNIPA,
+and tested (156 tests). Packs for **SG, US, CN**; office packs for **IPOS, USPTO, CNIPA,
 WIPO, EPO, EUIPO**; treaty packs for **Paris, PCT, Madrid, Hague**. The exhaustion,
 takedown, portfolio and transfer engines are designed but not written — see
 [PLAN.md](PLAN.md) for the design and phasing, [CLAUDE.md](CLAUDE.md) for the engineering
 contract.
 
-**Nothing in the data is verified.** Every fact carries `verified: false` and every output
-surface says so. Do not rely on a cell without checking its citation.
+**The data is partly verified.** A fact marked `verified: true` has been compared with the source
+named in its notes, which quote the words relied on. Every other fact renders as `[unverified]`.
+
+| Pack | Verified | Main gap |
+|---|---|---|
+| CN | 71 of 85 | classification practice, exhaustion |
+| US | 59 of 74 | TMEP practice, facts that say no rule exists |
+| SG | 43 of 77 | facts that need a read of Singapore Statutes Online |
+
+The comparisons were automated readings of the official text, not a review by a qualified lawyer
+in each country. Check the citation before you rely on a cell.
 
 ## Why
 
@@ -85,16 +94,13 @@ $ ipatlas deadline priority CN 2026-03-13 --right trade_mark
 
 Paris priority deadline for trade mark filing in CN
 the day of first filing is excluded from the priority period (Paris Convention, Art 4C(2))
-period: 6 months (pack CN:trade_mark.priority: 商标法 第25条 (Art 25)) [unverified]
+period: 6 months (pack CN:trade_mark.priority: 商标法 第25条 (Art 25))
 trigger: 2026-03-13 (Fri)
 office: CNIPA (China National Intellectual Property Administration)
-month arithmetic (corresponding_date, 专利法实施细则): 2026-03-13 (Fri) + 6 months = 2026-09-13 (Sun)
-2026-09-13 (Sun): Sunday. Rolled forward to the next day the office is open, 2026-09-14 (Mon)
+month arithmetic (corresponding_date, 专利法实施细则 第5条 (Rule 5)): 2026-03-13 (Fri) + 6 months = 2026-09-13 (Sun)
+2026-09-13 (Sun): Sunday. Rolled forward to the next day the office is open, 2026-09-14 (Mon) (专利法实施细则 第5条 (Rule 5); 商标法实施条例 第12条 (Art 12))
 DEADLINE: 2026-09-14 (Mon)
-CNIPA closure data 2026: UNVERIFIED, source=State Council annual holiday notice
-  caution: INCOMPLETE. Holiday blocks are approximate and the compensating working weekends
-  are NOT recorded, so any computation crossing a block must be checked.
-WARNING: the period was read from pack CN:trade_mark.priority, which is marked unverified
+CNIPA closure data 2026: verified, provenance=official, source=State Council notice 国务院办公厅关于2026年部分节假日安排的通知, 国办发明电〔2025〕7号, 4 November 2025
 ```
 
 Deadlines compute against the **office that receives the act**, not the jurisdiction. Periods
@@ -106,8 +112,8 @@ come from the packs, so the citation travels with the answer. Three properties w
   compensating working weekends, so padding the pack with guessed dates would be worse than
   the refusal.
 - **Days and months are different.** US trade mark opposition is 30 *days* from publication;
-  Singapore's is 2 *months*; China's is 3 months and not extendable. The engine reads whichever
-  the pack records and says which.
+  Singapore's is 2 *months*; China's is 3 months, or 2 months from 1 January 2027, and not
+  extendable. The engine reads whichever the pack records and says which.
 - **Unverified periods produce a warning on every result**, not just in the data file.
 
 ### Terms and renewals
@@ -151,7 +157,7 @@ transfer formalities and statutory takedown regimes.
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest          # 131 tests
+python -m pytest          # 156 tests
 ipatlas lint              # 0 errors, 2 known research gaps
 ```
 
@@ -176,7 +182,7 @@ Laws change, so facts have validity periods and queries have an `as_of`:
 
 ```bash
 $ ipatlas fact US patent.filing_system
-first to file [unverified]
+first to file
   source: 35 U.S.C. § 102 as amended by the Leahy-Smith America Invents Act
 
 $ ipatlas --as-of 2010-01-01 fact US patent.filing_system
@@ -236,13 +242,8 @@ in §9.
 
 Known coverage gaps in what *is* built:
 
-- **Closure data is thin.** IPOS and USPTO have 2026–2027; the rest have 2026 only. Every
-  year is `verified: false`, and the 2027 IPOS set is projected rather than gazetted.
-- **CNIPA compensating working weekends are not modelled.** The field exists and is
-  deliberately empty: a wrongly-designated working day *shortens* a deadline, so guessing is
-  the dangerous direction.
-- **EPO, EUIPO and WIPO closure lists are projected**, not taken from the published lists.
-  EPO Rule 134(1) turns on *all* filing offices being open, which widens the effective set.
+- **Closure data is thin.** IPOS and USPTO have 2026–2027. CNIPA, EPO, EUIPO and WIPO have 2026
+  only, so any deadline that lands in 2027 at those offices is refused.
 
 ## Deliberately out of scope
 
