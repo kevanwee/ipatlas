@@ -290,3 +290,43 @@ def test_commencement_before_adoption_is_a_lint_error(tmp_path):
         encoding="utf-8")
     out = lint_pack(load_pack(p), as_of=dt.date(2026, 9, 12))
     assert any("cannot commence before it is adopted" in f.message for f in errors(out))
+
+
+def test_no_2019_trademark_law_citation_survives_commencement(atlas):
+    """Every article of the Trademark Law moved on 1 January 2027. A fact that still answers
+    with a 2019 article number after that date sends the reader to the wrong provision."""
+    cn = atlas["CN"]
+    stale = []
+    for path in set(cn.facts) | set(cn.pending):
+        fact = cn.get(path, as_of=dt.date(2027, 1, 1))
+        if fact.cite and "商标法 第" in fact.cite.text and "2026" not in fact.cite.text:
+            stale.append(path)
+    assert stale == []
+
+
+# -- corrections made against the official sources, December 2026 ------------------------
+
+def test_china_has_a_madrid_individual_fee(atlas):
+    """WIPO's declarations table lists China under Art 8(7)(a) of the Protocol."""
+    for day in (dt.date(2026, 12, 31), dt.date(2027, 1, 1)):
+        assert atlas["CN"].get("trade_mark.madrid", as_of=day).value["individual_fee"] is True
+
+
+def test_china_design_term_history(atlas):
+    """1984 Law: 5 years. 1992 amendment, from 1 January 1993: 10. 2020 amendment: 15."""
+    def years(*day):
+        return atlas["CN"].get("registered_design.term", as_of=dt.date(*day)).value["years"]
+    assert [years(1992, 12, 31), years(1993, 1, 1), years(2021, 5, 31), years(2021, 6, 1)] == \
+        [5, 10, 10, 15]
+
+
+def test_us_registration_before_suing_is_limited_to_us_works(atlas):
+    """17 U.S.C. s 411(a) speaks only of "any United States work"."""
+    extra = atlas["US"].get("copyright.registration").extra
+    assert extra["required_to_sue"] is True
+    assert extra["required_to_sue_scope"] == "united_states_works_only"
+
+
+def test_china_copyright_notice_has_the_three_statutory_elements(atlas):
+    """Regulations on online communication of works, Art 14(1)-(3)."""
+    assert len(atlas["CN"].get("takedown.copyright.required_elements").value) == 3
