@@ -25,8 +25,13 @@ computation:
       - "Limbs (iii) and (iv) are not modelled by this engine. Verified 2026-09-12 against the WIPO PCT Regulations."
   month_arithmetic:
     value: corresponding_date
+    checked: 2026-12-23
+    verified: true
     cite: "PCT Rule 80.2"
-    notes: ["A period expressed in months expires on the corresponding date; if there is no corresponding date, on the last day of that month."]
+    notes:
+      - "A period expressed in months expires on the corresponding date; if there is no corresponding date, on the last day of that month."
+      - "Rule 80.2: 'the period shall expire in the relevant subsequent month on the day which has the same number as the day on which the said event occurred', or on the last day of that month if there is no such day."
+      - "Verified 2026-12-23 against wipo.int/en/web/pct-system/texts/rules/r80."
   weekend: [saturday, sunday]
 
 holidays:

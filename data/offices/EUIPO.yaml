@@ -8,12 +8,14 @@ timezone: Europe/Madrid
 computation:
   exclude_first_day:
     value: true
-    cite: "Commission Delegated Regulation (EU) 2018/625 (EUTMDR), Art 67 (Calculation and duration of time limits)"
-    value_unverified: true
+    checked: 2026-12-23
+    verified: true
+    cite: "Commission Delegated Regulation (EU) 2018/625 (EUTMDR), Art 67(1)"
     notes:
       - "The ARTICLE is confirmed: Title IX of Reg 2018/625 is 'Time limits', Art 67 is 'Calculation and duration of time limits', Art 68 'Extension of time limits', Art 69 'Expiry of time limits in special cases'."
-      - "The VALUE is NOT verified. EUR-Lex could not be read (bot challenges on every URL form tried), so the operative wording of Art 67 on excluding the first day was never quoted. Do not mark this verified until someone reads Art 67."
       - "Previously cited 'EUTMDR Art 1', which is the subject-matter article. Corrected 2026-09-12."
+      - "Art 67(1): 'The calculation of a time limit shall start on the day following the day on which the relevant event occurred'. Where the event is a notification, it is the RECEIPT of the document."
+      - "Verified 2026-12-23 against the Official Journal text from the EU Publications Office (publications.europa.eu/resource/celex/32018R0625). Later amendments to the Regulation were not checked."
   roll_non_working_forward:
     value: true
     verified: true
@@ -24,10 +26,12 @@ computation:
       - "Previously cited 'EUTMIR / EUTMDR provisions on time limits'. EUTMIR (EU) 2018/626 is not the time-limit instrument. Corrected 2026-09-12 against the recitals of EUIPO Decision EX-25-16, which cite exactly these provisions."
   month_arithmetic:
     value: corresponding_date
-    cite: "Commission Delegated Regulation (EU) 2018/625 (EUTMDR), Art 67"
-    value_unverified: true
+    checked: 2026-12-23
+    verified: true
+    cite: "Commission Delegated Regulation (EU) 2018/625 (EUTMDR), Art 67(3)"
     notes:
-      - "Article confirmed, VALUE NOT verified: the operative wording of Art 67 could not be read (see exclude_first_day). Do not mark verified without reading it."
+      - "Art 67(3): it expires 'on the day which has the same number as the day on which the relevant event occurred'; if that month has no such day, on its last day."
+      - "Verified 2026-12-23 against the Official Journal text from the EU Publications Office (publications.europa.eu/resource/celex/32018R0625). Later amendments to the Regulation were not checked."
   weekend: [saturday, sunday]
 
 holidays:
