@@ -14,8 +14,13 @@ refusal_windows:
   declared_extension:
     months: 18
     from: notification_of_designation
+    checked: 2026-12-23
+    verified: true
     cite: "Madrid Protocol, Art 5(2)(b)"
-    notes: ["A Contracting Party may declare an 18-month period. The jurisdiction pack's `trade_mark.madrid.refusal_window_months` records which applies."]
+    notes:
+      - "A Contracting Party may declare an 18-month period. The jurisdiction pack's `trade_mark.madrid.refusal_window_months` records which applies."
+      - "Art 5(2)(b): 'any Contracting Party may declare that, for international registrations made under this Protocol, the time limit of one year ... is replaced by 18 months'. CN, SG and US have all made the declaration."
+      - "Verified 2026-12-23 against wipo.int/wipolex/en/text/283484 and WIPO's Madrid declarations table."
   opposition_based_later_refusal:
     months_from_expiry_of_opposition_period: 1
     max_months_from_start_of_opposition_period: 7
