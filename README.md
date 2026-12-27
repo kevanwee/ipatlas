@@ -3,6 +3,8 @@
 Cross-border intellectual property as structured, cited, versioned data, with deterministic
 engines on top.
 
+Part of [somnoire](https://github.com/kevanwee/somnoire), a stack of skills for legal professionals.
+
 ```
 $ ipatlas compare trade_mark SG US CN -a filing_system -a term -a use_requirement
 
