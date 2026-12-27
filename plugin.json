@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ipatlas",
+  "description": "Compare intellectual property rules across jurisdictions, each fact with its source and verification state.",
+  "author": {
+    "name": "Kevan Wee"
+  },
+  "repository": "https://github.com/kevanwee/ipatlas",
+  "license": "MIT"
+}
